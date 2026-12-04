@@ -7,4 +7,5 @@ total_time: "2h"
 ---
 # blare-hackclub
 # day 1: 12/2/26
+![image](image.png)
 
