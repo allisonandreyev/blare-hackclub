@@ -9,7 +9,7 @@ total_time: "2h"
 
 Today I planned out what would make my clock different from the base BLARE design, and then built and cleaned up the full schematic in KiCad.
 
-![image](sch.png)
+![image](Images/sch.png)
 
 **Picking a feature**
 
@@ -46,3 +46,34 @@ I was able to get the schematic to **0 ERC errors** and I am now working on desi
 
 **Total time spent: 2h**
 
+## December 5, 2026: Finishing PCB & Exporting
+
+![image][Images/pcb.png]
+
+Today I took the schematic all the way to a fully routed PCB with 0 DRC errors!
+
+**Footprints**
+
+I assigned footprints to everything I added on top of the base design:
+
+- **LDR:** `OptoDevice:R_LDR_5.1x4.3mm_P3.4mm_Vertical` (fits a standard 5 mm GL5528)
+- **10k resistor:** `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal`. It's through-hole, so it's easy to hand-solder.
+- **Switches:** `SW_Cherry_MX_1.00u_PCB`, since the kit comes with MX-style switches
+- **Screen header:** I originally had a female `PinSocket` footprint, but the kit has a *male* header, so I swapped it to `PinHeader_1x08_P2.54mm_Vertical`.
+
+**Flipping parts to the back**
+
+Following the guide, I flipped the XIAO, buzzer and screen header to the back, so only the switches and the LDR are on the front. The LDR has to stay on the front so it can see room light.
+
+**3D models**
+
+Some parts didn't have 3D models, so I downloaded STEP files for the XIAO ESP32C3 and a Cherry MX switch. A few things I learned:
+
+- Both downloaded models use a "Y-up" coordinate system, while KiCad expects Z-up, so they showed up lying on their sides. They needed a −90° X rotation, plus a Z rotation and an offset, to sit on the pads correctly.
+- I moved the model files into a `3d_models/` folder inside the project and linked them with `${KIPRJMOD}`. Before, they pointed at my Downloads folder, so they would have broken for anyone opening the repo.
+
+**Final re-route**
+
+After the XIAO rotation and the switch moves, I re-routed the whole board. Now, it is ready and my next step is CAD!
+
+**Total time spent: 3h**
