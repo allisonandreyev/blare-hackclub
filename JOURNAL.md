@@ -48,7 +48,7 @@ I was able to get the schematic to **0 ERC errors** and I am now working on desi
 
 ## December 5, 2026: Finishing PCB & Exporting
 
-![image][Images/pcb.png]
+![image](Images/pcb.png)
 
 Today I took the schematic all the way to a fully routed PCB with 0 DRC errors!
 
