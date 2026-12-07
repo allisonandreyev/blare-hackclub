@@ -3,7 +3,7 @@ title: BLARE HackClub Project
 github: "blare-hackclub"
 description: Designing a PCB + 3D model of an alarm clock using HackClub BLARE tutorial + a light sensor.
 created_at: "2026-12-2"
-total_time: "2h"
+total_time: "10h"
 ---
 ## December 2, 2026: Planning features, budgeting GPIO, and finishing the schematic
 
@@ -77,3 +77,55 @@ Some parts didn't have 3D models, so I downloaded STEP files for the XIAO ESP32C
 After the XIAO rotation and the switch moves, I re-routed the whole board. Now, it is ready and my next step is CAD!
 
 **Total time spent: 3h**
+
+## December 6, 2026: Designing the case in Onshape
+
+![image](Images/clock.png)
+
+Today I designed the case around the finished PCB in Onshape.
+
+**Importing the board**
+
+I exported the PCB from KiCad as a STEP file (`CAD/BLARE.step`) and brought it into Onshape, so I could model the case right around the real board, switches and screen.
+
+**Two-part case**
+
+The case is two pieces:
+
+- **Bottom case:** a shell with rounded corners that holds the PCB and the screen.
+- **Top plate:** a flat lid with four screw holes in the corners that fasten it to the bottom case.
+
+![image](Images/case.png)
+
+**Cutouts**
+
+- **Key slot:** one long rounded slot in the top plate, so all four MX switches poke through. The LDR sits in this slot as well, so it can still see the room light through the lid.
+- **Screen window:** a rectangular window on the front, with a stepped ledge around it so the screen sits in the opening and doesn't fall through.
+- **Vents:** three vertical slots on the side for airflow.
+- **USB opening:** a cutout in the back wall so I can plug in the XIAO to power and program it. 
+
+**Total time spent: 3h**
+
+## December 7, 2026: Writing the firmware
+
+Today I wrote the first version of the firmware (`Firmware/BLARE/BLARE.ino`), starting from the BLARE example sketch for the screen.
+
+**Matching the pins to my board**
+
+The example sketch used pin numbers that didn't match my wiring, so I changed every pin to the XIAO's `D0`–`D10` names using my pin map from December 2. I checked each one against the nets on my PCB:
+
+- **RST** is tied to 3.3V on my board, so it's set to `-1` in code (no pin).
+- The **switches** connect to GND when pressed, so they use `INPUT_PULLUP` and read LOW when pressed.
+
+**Faster screen**
+
+The example drew to the screen with software SPI, which is slow. My SCL/SDA are on D9/D10, which aren't the XIAO's default SPI pins, but the ESP32 can route hardware SPI to almost any pin. So I call `SPI.begin(D9, -1, D10, D5)` before starting the screen, and now it uses hardware SPI.
+
+**Auto-dimming with the LDR**
+
+This is the feature that makes my clock different from the base design. The code reads the LDR on D0 (0–4095), smooths the reading so the screen doesn't flicker, and maps it to a backlight brightness. Since the backlight is **active low**, the PWM value is flipped (`255 - brightness`). I also set a minimum brightness so the screen never goes completely dark.
+
+**Hardware test mode**
+To make it easy to check everything after soldering, the buzzer chirps on startup, and pressing each key shows "SW1" to "SW4" on the screen with a different beep.
+
+**Total time spent: 2h**
