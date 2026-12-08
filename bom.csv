@@ -1,0 +1,16 @@
+﻿Item,Designator,Qty Needed,Qty Purchased,Vendor,Link,Unit Price (USD),Line Total (USD),Notes
+Seeed Studio XIAO ESP32C3,U1,1,1,Seeed Studio,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,6.99,6.99,
+"2.25"" ST7789 TFT screen 76x284, 8-pin",J1,1,1,Cozyraze,https://www.ebay.com/itm/227463264807,6.99,6.99, 
+Kailh Thick Click Jade Box switches (10 pack),SW1-SW4,4,10,Adafruit,https://www.adafruit.com/product/5149,8.95,8.95,
+Mini Speaker - PC Mount 12mm 2.048kHz (CEM-1203),BZ1,1,1,SparkFun,https://www.sparkfun.com/products/7950,2.50,2.50,
+Mini Photocell (LDR),R1,1,1,SparkFun,https://www.sparkfun.com/products/9088,1.75,1.75,Light sensor for auto-dimming
+Resistor 10K Ohm 1/4 Watt PTH (20 pack),R2,1,20,SparkFun,https://www.sparkfun.com/products/14491,1.50,1.50,
+"Straight Header - Male (PTH, 0.1in., 40-Pin)",J1,1,1,SparkFun,https://www.sparkfun.com/products/116,1.95,1.95,
+"Machine Screw: M3, 8mm Length, Phillips (25-pack)",-,4,25,Pololu,https://www.pololu.com/product/1076,2.38,2.38,
+Custom PCB (2-layer; 53.5 x 80.5 mm; 5 pcs),-,1,5,JLCPCB,https://cart.jlcpcb.com,
+3D-printed case (bottom case + top plate),-,1,1,Self-printed,https://cad.onshape.com/documents/7f53cdc722cf20efa44b1e84/w/4f1e55eb2dc3bb9a410b880e/e/4594890d774424dd0427693c,0.00,0.00,STEP files in CAD/
+Shipping - Seeed Studio,,,,Seeed Studio,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,7.00,7.00,
+Shipping - Adafruit,,,,Adafruit,https://www.adafruit.com/shipping,6.00,6.00,
+Shipping - SparkFun,,,,SparkFun,https://www.sparkfun.com/shipping,6.00,6.00,
+Shipping - Pololu,,,,Pololu,https://www.pololu.com/product/1076,5.00,5.00,
+Shipping - JLCPCB,,,,JLCPCB,https://cart.jlcpcb.com/quote,5.00,5.00,

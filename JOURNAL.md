@@ -108,7 +108,9 @@ The case is two pieces:
 
 ## December 7, 2026: Writing the firmware
 
-Today I wrote the first version of the firmware (`Firmware/BLARE/BLARE.ino`), starting from the BLARE example sketch for the screen.
+![image](Images/firm.png)
+
+Today I wrote the first version of the firmware (`Firmware/BLARE.ino`), starting from the BLARE example sketch for the screen.
 
 **Matching the pins to my board**
 
