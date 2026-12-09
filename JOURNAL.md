@@ -5,11 +5,13 @@ description: Designing a PCB + 3D model of an alarm clock using HackClub BLARE t
 created_at: "2026-12-2"
 total_time: "10h"
 ---
-## December 2, 2026: Planning features, budgeting GPIO, and finishing the schematic
+
+# December 2, 2026: Planning features, budgeting GPIO, and finishing the schematic
+<!-- fabricate:entry 5127 -->
 
 Today I planned out what would make my clock different from the base BLARE design, and then built and cleaned up the full schematic in KiCad.
 
-![image](Images/sch.png)
+![image](https://fabricate.hackclub-assets.com/8a671c5e80e84343a83da70b8784ba06043c5622857b612a7d0f11399edfa364/image-png/sch.png)
 
 **Picking a feature**
 
@@ -46,9 +48,10 @@ I was able to get the schematic to **0 ERC errors** and I am now working on desi
 
 **Total time spent: 2h**
 
-## December 5, 2026: Finishing PCB & Exporting
+# December 5, 2026: Finishing PCB & Exporting
+<!-- fabricate:entry 5128 -->
 
-![image](Images/pcb.png)
+![image](https://fabricate.hackclub-assets.com/f628348e28b9d97b1170298e9651284d42e3d4b11a4c61a1a68f0d5c1714d0de/image-png/pcb.png)
 
 Today I took the schematic all the way to a fully routed PCB with 0 DRC errors!
 
@@ -57,8 +60,8 @@ Today I took the schematic all the way to a fully routed PCB with 0 DRC errors!
 I assigned footprints to everything I added on top of the base design:
 
 - **LDR:** `OptoDevice:R_LDR_5.1x4.3mm_P3.4mm_Vertical` (fits a standard 5 mm GL5528)
-- **10k resistor:** `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal`. It's through-hole, so it's easy to hand-solder.
-- **Switches:** `SW_Cherry_MX_1.00u_PCB`, since the kit comes with MX-style switches
+- **10k resistor:** `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal`
+- **Switches:** `SW_Cherry_MX_1.00u_PCB`
 - **Screen header:** I originally had a female `PinSocket` footprint, but the kit has a *male* header, so I swapped it to `PinHeader_1x08_P2.54mm_Vertical`.
 
 **Flipping parts to the back**
@@ -70,7 +73,7 @@ Following the guide, I flipped the XIAO, buzzer and screen header to the back, s
 Some parts didn't have 3D models, so I downloaded STEP files for the XIAO ESP32C3 and a Cherry MX switch. A few things I learned:
 
 - Both downloaded models use a "Y-up" coordinate system, while KiCad expects Z-up, so they showed up lying on their sides. They needed a −90° X rotation, plus a Z rotation and an offset, to sit on the pads correctly.
-- I moved the model files into a `3d_models/` folder inside the project and linked them with `${KIPRJMOD}`. Before, they pointed at my Downloads folder, so they would have broken for anyone opening the repo.
+- I moved the model files into a `3d_models/` folder inside the project and linked them with `${KIPRJMOD}`.
 
 **Final re-route**
 
@@ -78,9 +81,10 @@ After the XIAO rotation and the switch moves, I re-routed the whole board. Now, 
 
 **Total time spent: 3h**
 
-## December 6, 2026: Designing the case in Onshape
+# December 6, 2026: Designing the case in Onshape
+<!-- fabricate:entry 5129 -->
 
-![image](Images/clock.png)
+![image](https://fabricate.hackclub-assets.com/5858a87224ddca0a521fd849489a4ad2e967d822d2c88ed5ae5ee173cfa993a7/image-png/clock.png)
 
 Today I designed the case around the finished PCB in Onshape.
 
@@ -95,20 +99,20 @@ The case is two pieces:
 - **Bottom case:** a shell with rounded corners that holds the PCB and the screen.
 - **Top plate:** a flat lid with four screw holes in the corners that fasten it to the bottom case.
 
-![image](Images/case.png)
+![image](https://fabricate.hackclub-assets.com/96cd8ea7d030ed2046d6970708831c9587a5cfb8c11e9a07065e51521b0597ba/image-png/case.png)
 
-**Cutouts**
+**Skills/Issues**
 
-- **Key slot:** one long rounded slot in the top plate, so all four MX switches poke through. The LDR sits in this slot as well, so it can still see the room light through the lid.
-- **Screen window:** a rectangular window on the front, with a stepped ledge around it so the screen sits in the opening and doesn't fall through.
-- **Vents:** three vertical slots on the side for airflow.
-- **USB opening:** a cutout in the back wall so I can plug in the XIAO to power and program it. 
+- **PCB Context** I couldn't get the PCB in-context design to work when designing my CAD case, so I ended up directly importing my PCB as a part into my part studio and building the case around it; I found it to be much easier!
+- **Dimension tool** I had to use the dimension tool in order to set proper constraints as well as position my PCB correctly, because at first I had accidentally build a case offset to my circuit board.
+- **Union** in order to avoid moving only one part on the PCB at a time, I learned to use the composite parts tool to join the PCB's separate parts into one circuit board for easier manipulation.
 
 **Total time spent: 3h**
 
-## December 7, 2026: Writing the firmware
+# December 7, 2026: Writing the firmware
+<!-- fabricate:entry 5130 -->
 
-![image](Images/firm.png)
+![image](https://fabricate.hackclub-assets.com/6003321bf8d4098505f310648245c32ce7b6f36028c639d9ab7aaebd9bdbfe0e/image-png/firm.png)
 
 Today I wrote the first version of the firmware (`Firmware/BLARE.ino`), starting from the BLARE example sketch for the screen.
 
@@ -121,7 +125,7 @@ The example sketch used pin numbers that didn't match my wiring, so I changed ev
 
 **Faster screen**
 
-The example drew to the screen with software SPI, which is slow. My SCL/SDA are on D9/D10, which aren't the XIAO's default SPI pins, but the ESP32 can route hardware SPI to almost any pin. So I call `SPI.begin(D9, -1, D10, D5)` before starting the screen, and now it uses hardware SPI.
+The example drew to the screen with software SPI, which is slower. My SCL/SDA are on D9/D10, which aren't the XIAO's default SPI pins, but the ESP32 can route hardware SPI to almost any pin. So I call `SPI.begin(D9, -1, D10, D5)` before starting the screen, and now it uses hardware SPI.
 
 **Auto-dimming with the LDR**
 
@@ -129,5 +133,8 @@ This is the feature that makes my clock different from the base design. The code
 
 **Hardware test mode**
 To make it easy to check everything after soldering, the buzzer chirps on startup, and pressing each key shows "SW1" to "SW4" on the screen with a different beep.
+
+**Issues**
+Due to not having a physical board to test on, I did not encounter any issues yet!
 
 **Total time spent: 2h**
